@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "643825644583",
+    "project_id": "qirotec-hrms-mobile",
+    "storage_bucket": "qirotec-hrms-mobile.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:643825644583:android:5eef8b8dea709d65a4ca02",
+        "android_client_info": {
+          "package_name": "com.qirotechrmsmobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYCXpS4NjM6fxiUe0zMEFXcA0_Y7a-6e4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
