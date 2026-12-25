@@ -3,7 +3,6 @@ import {
   Image,
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -21,8 +20,10 @@ import {
   LogOutIcon,
   ShieldCheckIcon,
   UserCheckIcon,
+  UserIcon,
   UsersIcon,
 } from '../common/AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 const fullLogo = require('../../assets/images/qirotech-full-logo.png');
 
@@ -42,6 +43,7 @@ export type AdminWorkspaceRoute =
   | 'Hiring & Vacancies'
   | 'Hiring'
   | 'Reports'
+  | 'Profile'
   | 'Notifications';
 
 export interface AdminDrawerItem {
@@ -65,6 +67,7 @@ export const ADMIN_DRAWER_ITEMS: AdminDrawerItem[] = [
   { id: 'Hiring & Vacancies', label: 'Hiring & Vacancies' },
   { id: 'Hiring', label: 'Hiring' },
   { id: 'Reports', label: 'Reports' },
+  { id: 'Profile', label: 'Profile' },
 ];
 
 const renderIcon = (id: AdminDrawerItem['id'], active: boolean) => {
@@ -94,6 +97,8 @@ const renderIcon = (id: AdminDrawerItem['id'], active: boolean) => {
       return <ClockIcon size={18} color={c} />;
     case 'Profile Verification':
       return <ShieldCheckIcon size={18} color={c} />;
+    case 'Profile':
+      return <UserIcon size={18} color={c} />;
     case 'Hiring':
     default:
       return <UserCheckIcon size={18} color={c} />;
@@ -119,6 +124,7 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = ({
   onLogout,
   onClose,
 }) => {
+  const styles = getStyles();
   const initials = (userName || 'AD')
     .split(' ')
     .filter(Boolean)
@@ -202,26 +208,27 @@ export const AdminDrawer: React.FC<AdminDrawerProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   overlay: { flex: 1, flexDirection: 'row', backgroundColor: colors.backdrop },
   backdrop: { flex: 1 },
   panel: {
-    width: '78%',
-    maxWidth: 300,
+    width: '70%',
+    maxWidth: 262,
     backgroundColor: colors.surface,
     height: '100%',
     borderRightWidth: 1,
     borderRightColor: colors.border,
   },
   logoWrap: {
-    paddingTop: 34,
+    paddingTop: 30,
     paddingBottom: 14,
-    paddingHorizontal: 18,
-    alignItems: 'center',
+    paddingLeft: 16,
+    paddingRight: 20,
+    alignItems: 'flex-start',
     borderBottomWidth: 1,
     borderBottomColor: colors.background,
   },
-  logo: { width: 170, height: 52 },
+  logo: { width: 196, height: 58 },
   menuScroll: { flex: 1 },
   menuContent: { padding: 12, gap: 4 },
   menuItem: {
@@ -268,4 +275,4 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   logoutText: { fontSize: 13, fontWeight: '800', color: colors.dangerText },
-});
+}));

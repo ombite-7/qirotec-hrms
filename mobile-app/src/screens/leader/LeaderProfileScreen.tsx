@@ -3,7 +3,6 @@ import {
   Image,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -35,6 +34,7 @@ import {
 } from '../../services/mockEmployeeService';
 import { colors } from '../../theme/colors';
 import { convertDMYToYMD, formatDMY } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface LeaderProfileScreenProps {
   userName: string;
@@ -73,6 +73,7 @@ export const LeaderProfileScreen: React.FC<LeaderProfileScreenProps> = ({
   userPosition: _userPosition,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [profile, setProfile] = useState<EmployeeProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -566,7 +567,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -871,4 +872,4 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingHorizontal: 22,
   },
-});
+}));

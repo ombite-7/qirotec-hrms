@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -17,6 +16,7 @@ import {
   SHORT_WEEKDAYS,
 } from '../../utils/dateUtils';
 import { CalendarIcon, ChevronIcon } from './AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface DatePickerModalProps {
   value: string;
@@ -35,6 +35,7 @@ export const DatePickerModal: React.FC<DatePickerModalProps> = ({
   maxDate,
   allowClear = false,
 }) => {
+  const styles = getStyles();
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<'days' | 'months' | 'years'>('days');
   const [cursor, setCursor] = useState<Date>(() => parseDMY(value) || new Date());
@@ -263,7 +264,7 @@ export const DatePickerModal: React.FC<DatePickerModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   inputBox: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -424,4 +425,4 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.dangerText,
   },
-});
+}));

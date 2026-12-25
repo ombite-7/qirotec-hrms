@@ -7,7 +7,6 @@ import {
   Platform,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -42,6 +41,7 @@ import {
 import { pickDocumentFiles } from '../../services/file/androidFileService';
 import { colors } from '../../theme/colors';
 import { formatISTDMY, formatTime12h } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeIssuesScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -97,6 +97,7 @@ export const EmployeeIssuesScreen: React.FC<EmployeeIssuesScreenProps> = ({
   updateIssueFn = updateEmployeeIssueApi,
   deleteIssueFn,
 }) => {
+  const styles = getStyles();
   const [issues, setIssues] = useState<EmployeeIssueRecord[]>([]);
   const [recipients, setRecipients] = useState<IssueRecipient[]>([]);
   const [projects, setProjects] = useState<{ _id: string; name: string }[]>([]);
@@ -733,7 +734,7 @@ export const EmployeeIssuesScreen: React.FC<EmployeeIssuesScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
@@ -909,4 +910,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   modalPad: { height: 22 },
-});
+}));

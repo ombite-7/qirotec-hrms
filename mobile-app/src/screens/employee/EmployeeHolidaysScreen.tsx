@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -19,6 +18,7 @@ import {
   SHORT_WEEKDAYS,
 } from '../../utils/dateUtils';
 import { ChevronIcon } from '../../components/common/AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeHolidaysScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -27,6 +27,7 @@ interface EmployeeHolidaysScreenProps {
 export const EmployeeHolidaysScreen: React.FC<EmployeeHolidaysScreenProps> = ({
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [activeMonth, setActiveMonth] = useState(() => {
     const now = getISTDate();
     return new Date(now.getFullYear(), now.getMonth(), 1);
@@ -287,7 +288,7 @@ export const EmployeeHolidaysScreen: React.FC<EmployeeHolidaysScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -521,4 +522,4 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
   },
-});
+}));

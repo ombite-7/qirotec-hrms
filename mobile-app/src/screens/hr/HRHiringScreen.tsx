@@ -4,7 +4,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -41,6 +40,7 @@ import {
 } from '../../services/mockHRService';
 import { colors } from '../../theme/colors';
 import { getTodayISTKey } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface HRHiringScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -86,6 +86,7 @@ export const HRHiringScreen: React.FC<HRHiringScreenProps> = ({
   assignInterviewersFn = assignHRInterviewersApi,
   sendEmailFn = sendHRHiringEmailApi,
 }) => {
+  const styles = getStyles();
   const [candidates, setCandidates] = useState<HRHiringCandidate[]>([]);
   const [vacancies, setVacancies] = useState<HRHiringVacancy[]>([]);
   const [interviewers, setInterviewers] = useState<HRInterviewerOption[]>([]);
@@ -1005,7 +1006,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   kpiRow: { flexDirection: 'row', gap: 6 },
@@ -1256,4 +1257,4 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   retryBtnText: { color: '#FFFFFF', fontSize: 12.5, fontWeight: '700' },
-});
+}));

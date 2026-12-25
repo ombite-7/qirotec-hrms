@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RoleBadgeIcon } from '../../components/auth/AuthIcons';
 import { useOptionalAuth } from '../../contexts/AuthContext';
@@ -8,6 +8,7 @@ import { AuthSession } from '../../services/mockAuthService';
 import { socketService } from '../../services/socket/socketService';
 import { colors } from '../../theme/colors';
 import { formatRoleLabel, getDashboardRoute } from '../../utils/roleRouting';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 const qiroFullLogo = require('../../assets/images/qirotech-full-logo.png');
 
@@ -20,6 +21,7 @@ export const RoleLandingPreviewScreen: React.FC<RoleLandingPreviewScreenProps> =
   session,
   onLogout,
 }) => {
+  const styles = getStyles();
   const auth = useOptionalAuth();
   const [loggingOut, setLoggingOut] = useState(false);
   const route = getDashboardRoute({
@@ -94,7 +96,7 @@ export const RoleLandingPreviewScreen: React.FC<RoleLandingPreviewScreenProps> =
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -210,4 +212,4 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '800',
   },
-});
+}));

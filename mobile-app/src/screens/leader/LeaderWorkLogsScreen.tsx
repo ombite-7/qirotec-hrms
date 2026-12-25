@@ -4,7 +4,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -46,6 +45,7 @@ import {
   formatDMY,
   getTodayISTKey,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface LeaderWorkLogsScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -67,6 +67,7 @@ const getLogStatusStyle = (status: string) => {
 export const LeaderWorkLogsScreen: React.FC<LeaderWorkLogsScreenProps> = ({
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [logs, setLogs] = useState<LeaderWorkLogRecord[]>([]);
   const [employees, setEmployees] = useState<LeaderEmployeeOption[]>([]);
   const [projects, setProjects] = useState<LeaderProjectItem[]>([]);
@@ -740,7 +741,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -1119,4 +1120,4 @@ const styles = StyleSheet.create({
   retryBtn: {
     marginTop: 10,
   },
-});
+}));

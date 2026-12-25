@@ -5,7 +5,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Switch,
   Text,
   TextInput,
@@ -46,6 +45,7 @@ import {
   AdminSystemRole,
 } from '../../services/mockAdminService';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 type ManagedUserRow = AdminManagedUser | AdminManagedUserDetails;
 
@@ -130,6 +130,7 @@ export const AdminEmployeeManagementScreen: React.FC<
   ) => Promise<ManagedUserRow>,
   deleteUserFn = deleteAdminManagedUserApi,
 }) => {
+  const styles = getStyles();
   const availableRoleOptions = useMemo(
     () =>
       excludeAdminAndManagerRoles
@@ -1134,7 +1135,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
@@ -1297,4 +1298,4 @@ const styles = StyleSheet.create({
   },
   saveBtnText: { fontSize: 13.5, fontWeight: '800', color: '#FFFFFF' },
   modalPad: { height: 22 },
-});
+}));

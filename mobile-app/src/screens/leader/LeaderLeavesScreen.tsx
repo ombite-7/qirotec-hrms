@@ -3,7 +3,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -45,6 +44,7 @@ import {
   getISTDate,
   getTodayISTKey,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface LeaderLeavesScreenProps {
   initialSection?: 'personal' | 'team';
@@ -93,6 +93,7 @@ export const LeaderLeavesScreen: React.FC<LeaderLeavesScreenProps> = ({
   onClearFilter,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const istNow = getISTDate();
   const [activeSection, setActiveSection] = useState<'personal' | 'team'>(
     initialSection || 'personal',
@@ -1089,7 +1090,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -1678,4 +1679,4 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingVertical: 10,
   },
-});
+}));

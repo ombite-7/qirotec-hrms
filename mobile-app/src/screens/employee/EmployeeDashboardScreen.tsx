@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -44,6 +43,7 @@ import {
 import { SummaryDonutCard } from '../../components/employee/SummaryDonutCard';
 import { TimingConfirmModal } from '../../components/employee/TimingConfirmModal';
 import { EmployeeWorkspaceRoute } from '../../components/common/EmployeeDrawer';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeDashboardScreenProps {
   userName: string;
@@ -59,6 +59,7 @@ export const EmployeeDashboardScreen: React.FC<EmployeeDashboardScreenProps> = (
   onNavigateTab,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
@@ -523,7 +524,7 @@ export const EmployeeDashboardScreen: React.FC<EmployeeDashboardScreenProps> = (
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -559,16 +560,16 @@ const styles = StyleSheet.create({
   heroGreeting: {
     fontSize: 18,
     fontWeight: '800',
-    color: colors.textPrimary,
+    color: '#0F172A',
   },
   heroName: {
-    color: colors.primary,
+    color: '#0E7490',
   },
   heroQuote: {
     fontSize: 12.5,
     fontWeight: '600',
     fontStyle: 'italic',
-    color: colors.textSecondary,
+    color: '#475569',
   },
   heroBottomRow: {
     flexDirection: 'row',
@@ -790,4 +791,4 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.primary,
   },
-});
+}));

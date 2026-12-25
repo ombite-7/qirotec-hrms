@@ -5,7 +5,6 @@ import {
   Platform,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -40,6 +39,7 @@ import {
 } from '../../components/common/AppIcons';
 import { DatePickerModal } from '../../components/common/DatePickerModal';
 import { SelectModal } from '../../components/common/SelectModal';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 const calcAppliedLeaveDays = (leaves: LeaveRecord[]) =>
   leaves.reduce((total, leave) => {
@@ -63,6 +63,7 @@ const calcApprovedDaysThisYear = (leaves: LeaveRecord[]) => {
 };
 
 export const EmployeeLeavesScreen: React.FC = () => {
+  const styles = getStyles();
   const [leaves, setLeaves] = useState<LeaveRecord[]>([]);
   const [leaveAllowance, setLeaveAllowance] = useState(12);
   const [remainingPaid, setRemainingPaid] = useState(12);
@@ -865,7 +866,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -1407,4 +1408,4 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingVertical: 12,
   },
-});
+}));

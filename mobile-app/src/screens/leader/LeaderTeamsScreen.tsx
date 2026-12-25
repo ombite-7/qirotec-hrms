@@ -3,7 +3,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -29,6 +28,7 @@ import {
   LeaderTeamItem,
 } from '../../services/mockLeaderService';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface LeaderTeamsScreenProps {
   userRole?: string;
@@ -39,6 +39,7 @@ export const LeaderTeamsScreen: React.FC<LeaderTeamsScreenProps> = ({
   userRole: _userRole = 'team_lead',
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [teams, setTeams] = useState<LeaderTeamItem[]>([]);
   const [employees, setEmployees] = useState<LeaderEmployeeOption[]>([]);
   const [loading, setLoading] = useState(true);
@@ -485,7 +486,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -850,4 +851,4 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontWeight: '700',
   },
-});
+}));

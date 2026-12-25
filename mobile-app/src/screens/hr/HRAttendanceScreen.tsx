@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -49,6 +48,7 @@ import {
   MONTHS,
   toYMD,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface HRAttendanceScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -78,6 +78,7 @@ const flattenCelebrations = (data: CelebrationsResponse | null) => {
 export const HRAttendanceScreen: React.FC<HRAttendanceScreenProps> = ({
   onShowToast,
 }) => {
+  const styles = getStyles();
   const istNow = getISTDate();
   const [selectedMonth, setSelectedMonth] = useState(istNow.getMonth());
   const [selectedYear, setSelectedYear] = useState(istNow.getFullYear());
@@ -565,7 +566,7 @@ export const HRAttendanceScreen: React.FC<HRAttendanceScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -855,4 +856,4 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
   },
-});
+}));

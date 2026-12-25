@@ -5,7 +5,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -28,6 +27,7 @@ import {
 } from '../../services/api/managerApi';
 import { colors } from '../../theme/colors';
 import { formatDMY, getTodayISTKey, parseDMY, toYMD } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface ManagerWorkLogsScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -79,6 +79,7 @@ export const ManagerWorkLogsScreen: React.FC<ManagerWorkLogsScreenProps> = ({
   getProjectsFn = getManagerWorkLogProjectsApi,
   updateWorkLogEntryFn = updateManagerWorkLogEntryApi,
 }) => {
+  const styles = getStyles();
   const [selectedDate, setSelectedDate] = useState(getTodayISTKey());
   const [selectedUserId, setSelectedUserId] = useState('All');
 
@@ -477,7 +478,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   filterRow: { gap: 6, paddingVertical: 2 },
@@ -608,4 +609,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   retryBtnText: { fontSize: 12.5, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -17,6 +16,7 @@ import { EmployeeProjectActivityModal } from '../../components/employee/Employee
 import { EmployeeProjectSummary } from '../../services/mockEmployeeService';
 import { getEmployeeProjectsApi } from '../../services/api/employeeApi';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeProjectsScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -40,6 +40,7 @@ const getProjectStatusMeta = (
   project: EmployeeProjectSummary,
   progress: number,
 ) => {
+  const styles = getStyles();
   if (project.status === 'Completed' || progress >= 100) {
     return {
       label: 'Completed',
@@ -70,6 +71,7 @@ const getProjectStatusMeta = (
 export const EmployeeProjectsScreen: React.FC<EmployeeProjectsScreenProps> = ({
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [projects, setProjects] = useState<EmployeeProjectSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -273,7 +275,7 @@ export const EmployeeProjectsScreen: React.FC<EmployeeProjectsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -532,4 +534,4 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   retryBtnText: { fontSize: 12.5, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

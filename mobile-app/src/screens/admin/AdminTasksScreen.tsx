@@ -4,7 +4,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -22,6 +21,7 @@ import {
 } from '../../services/mockAdminService';
 import { getAdminTasksApi } from '../../services/api/adminApi';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface AdminTasksScreenProps {
   initialStatus?: string;
@@ -34,6 +34,7 @@ export const AdminTasksScreen: React.FC<AdminTasksScreenProps> = ({
   onShowToast,
   getTasksFn = getAdminTasksApi,
 }) => {
+  const styles = getStyles();
   const [tasks, setTasks] = useState<AdminTaskRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -287,7 +288,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   readOnlyBanner: {
@@ -399,4 +400,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   retryBtnText: { fontSize: 12.5, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

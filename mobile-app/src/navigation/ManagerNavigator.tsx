@@ -3,7 +3,6 @@ import {
   BackHandler,
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -93,6 +92,7 @@ import {
   subscribeNewNotifications,
 } from '../services/api/notificationsApi';
 import { colors } from '../theme/colors';
+import { createThemedStyles } from '../theme/themedStyles';
 
 type PrimaryManagerBottomKey =
   | 'Dashboard'
@@ -144,6 +144,7 @@ export const ManagerNavigator: React.FC<ManagerNavigatorProps> = ({
   session,
   onLogout,
 }) => {
+  const styles = getStyles();
   const [activeTab, setActiveTab] = useState<ManagerWorkspaceRoute>('Dashboard');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -580,7 +581,7 @@ export const ManagerNavigator: React.FC<ManagerNavigatorProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   safeArea: { flex: 1, backgroundColor: colors.surface },
   screenHost: { flex: 1, backgroundColor: colors.background },
   bottomBar: {
@@ -640,4 +641,4 @@ const styles = StyleSheet.create({
   moreTitleActive: { color: '#FFFFFF' },
   moreSub: { fontSize: 11.5, color: colors.textSecondary, marginTop: 1 },
   moreSubActive: { color: 'rgba(255,255,255,0.86)' },
-});
+}));

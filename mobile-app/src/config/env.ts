@@ -6,6 +6,7 @@ import { Platform } from 'react-native';
  * - Physical Android device over USB with `adb reverse tcp:5000 tcp:5000` uses `localhost`.
  * - iOS simulator reaches host localhost directly via `localhost`.
  */
+export const PROD_API_BASE_URL = 'https://qirotec-hrms.onrender.com/api';
 export const DEV_ANDROID_EMULATOR_API_BASE_URL = 'http://10.0.2.2:5000/api';
 export const DEV_ANDROID_PHYSICAL_API_BASE_URL = 'http://localhost:5000/api';
 export const DEV_ANDROID_API_BASE_URL = DEV_ANDROID_EMULATOR_API_BASE_URL;
@@ -75,19 +76,17 @@ export const isPhysicalAndroidDevice = (): boolean => {
 };
 
 /**
- * Returns the local development API base URL for the active mobile platform.
+ * Returns the active API base URL for the current runtime:
+ * - Production / Release builds (`!__DEV__`): `https://qirotec-hrms.onrender.com/api`
  * - Android physical device (USB `adb reverse tcp:5000 tcp:5000`): `http://localhost:5000/api`
  * - Android emulator: `http://10.0.2.2:5000/api`
  * - iOS simulator: `http://localhost:5000/api`
- * Refuses to resolve a production endpoint in non-dev builds until explicitly configured.
  */
 export const getApiBaseUrl = (
   target: AndroidDevTarget = androidDevTargetOverride,
 ): string => {
   if (!isDevRuntime()) {
-    throw new Error(
-      'Production API URL is not configured. Only local development is enabled.',
-    );
+    return PROD_API_BASE_URL;
   }
 
   if (Platform.OS !== 'android') {

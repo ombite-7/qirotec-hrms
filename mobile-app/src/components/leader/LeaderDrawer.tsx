@@ -3,7 +3,6 @@ import {
   Image,
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -23,6 +22,7 @@ import {
   UserIcon,
   UsersIcon,
 } from '../common/AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 const fullLogo = require('../../assets/images/qirotech-full-logo.png');
 
@@ -107,6 +107,7 @@ export const LeaderDrawer: React.FC<LeaderDrawerProps> = ({
   onLogout,
   onClose,
 }) => {
+  const styles = getStyles();
   const initials = (userName || 'L')
     .split(' ')
     .filter(Boolean)
@@ -228,15 +229,15 @@ export const LeaderDrawer: React.FC<LeaderDrawerProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   overlayRow: {
     flex: 1,
     flexDirection: 'row',
     backgroundColor: colors.backdrop,
   },
   drawerPanel: {
-    width: '76%',
-    maxWidth: 280,
+    width: '70%',
+    maxWidth: 262,
     height: '100%',
     backgroundColor: colors.surface,
     borderRightWidth: 1,
@@ -246,16 +247,17 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   logoHeader: {
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'center',
-    paddingHorizontal: 14,
-    paddingTop: 34,
+    paddingLeft: 16,
+    paddingRight: 44,
+    paddingTop: 30,
     paddingBottom: 14,
     position: 'relative',
   },
   fullLogo: {
-    width: 188,
-    height: 54,
+    width: 196,
+    height: 58,
   },
   closeBtn: {
     position: 'absolute',
@@ -386,4 +388,4 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 160,
     backgroundColor: 'rgba(18, 99, 126, 0.18)',
   },
-});
+}));

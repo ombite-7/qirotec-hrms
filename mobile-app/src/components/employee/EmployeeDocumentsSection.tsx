@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Linking,
   Modal,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -19,6 +18,7 @@ import {
 import { colors } from '../../theme/colors';
 import { formatISTDMY } from '../../utils/dateUtils';
 import { EyeIcon, FileTextIcon, UploadIcon } from '../common/AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeDocumentsSectionProps {
   profile: EmployeeProfile | null;
@@ -42,6 +42,7 @@ const SAMPLE_FILENAMES: Record<EmployeeDocumentKey, string[]> = {
 };
 
 const getDocStatus = (doc?: EmployeeDocumentRecord) => {
+  const styles = getStyles();
   if (doc?.verified) {
     return {
       label: 'Verified',
@@ -80,6 +81,7 @@ export const EmployeeDocumentsSection: React.FC<
   onCommitFiles,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [previewDoc, setPreviewDoc] = useState<{
     key: EmployeeDocumentKey;
     label: string;
@@ -404,7 +406,7 @@ export const EmployeeDocumentsSection: React.FC<
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: {
     backgroundColor: colors.surface,
     borderRadius: 18,
@@ -718,4 +720,4 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#FFFFFF',
   },
-});
+}));

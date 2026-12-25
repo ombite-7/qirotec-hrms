@@ -4,7 +4,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -12,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../../theme/colors';
 import { typography } from '../../theme/typography';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 const qiroLogo = require('../../assets/images/qiro-logo.png');
 
@@ -32,6 +32,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
   showHeaderTabs = true,
   children,
 }) => {
+  const styles = getStyles();
   return (
     <SafeAreaView style={styles.safeArea}>
       {/* Background Decorative Bubbles matching web Login/ForgotPassword */}
@@ -127,7 +128,7 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -197,7 +198,6 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   banner: {
-    minHeight: 86,
     backgroundColor: colors.elevated,
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
@@ -205,17 +205,16 @@ const styles = StyleSheet.create({
   },
   bannerContent: {
     paddingHorizontal: 20,
-    paddingVertical: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 10,
+    paddingTop: 14,
+    paddingBottom: 14,
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: 12,
   },
   brandRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    flex: 1,
   },
   logoBadge: {
     width: 38,
@@ -243,6 +242,7 @@ const styles = StyleSheet.create({
   },
   toggleRow: {
     flexDirection: 'row',
+    alignSelf: 'center',
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
@@ -250,8 +250,8 @@ const styles = StyleSheet.create({
     padding: 3,
   },
   togglePill: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingHorizontal: 18,
+    paddingVertical: 6,
     borderRadius: 999,
   },
   togglePillActive: {
@@ -301,4 +301,4 @@ const styles = StyleSheet.create({
     color: colors.primary,
     textTransform: 'uppercase',
   },
-});
+}));

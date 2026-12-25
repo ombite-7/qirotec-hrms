@@ -3,7 +3,6 @@ import {
   BackHandler,
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -40,6 +39,7 @@ import { AdminVacanciesScreen } from '../screens/admin/AdminVacanciesScreen';
 import { EmployeeNotificationsScreen } from '../screens/employee/EmployeeNotificationsScreen';
 import { HRGenerateLetterScreen } from '../screens/hr/HRGenerateLetterScreen';
 import { HRHiringScreen } from '../screens/hr/HRHiringScreen';
+import { HRProfileScreen } from '../screens/hr/HRProfileScreen';
 import { HRProfileVerificationScreen } from '../screens/hr/HRProfileVerificationScreen';
 import { HRSalaryScreen } from '../screens/hr/HRSalaryScreen';
 import { HRWorkLogsScreen } from '../screens/hr/HRWorkLogsScreen';
@@ -68,6 +68,11 @@ import {
   verifyAdminUserDocumentApi,
 } from '../services/api/adminApi';
 import {
+  getManagerProfileApi,
+  pickManagerProfileDocumentApi,
+  updateManagerProfileApi,
+} from '../services/api/managerApi';
+import {
   getNotificationsApi,
   LiveEmployeeNotification,
   markAllNotificationsReadApi,
@@ -80,6 +85,7 @@ import { AuthSession } from '../services/mockAuthService';
 import { socketService } from '../services/socket/socketService';
 import { EmployeeNotification } from '../services/mockEmployeeService';
 import { colors } from '../theme/colors';
+import { createThemedStyles } from '../theme/themedStyles';
 
 type PrimaryAdminBottomKey =
   | 'Dashboard'
@@ -102,6 +108,7 @@ const PRIMARY_TABS: { key: PrimaryAdminBottomKey; label: string }[] = [
 ];
 
 const MORE_ADMIN_SUBTITLES: Partial<Record<AdminWorkspaceRoute, string>> = {
+  Profile: 'Personal info, financial profile & 9 KYC documents.',
   Leaves: 'Org-wide leave approvals and leave-allowance editor.',
   'Salary Management': 'Payroll calculation, credits and payslips.',
   Teams: 'Read-only view of teams, leads, members and projects.',
@@ -136,6 +143,7 @@ export const AdminNavigator: React.FC<AdminNavigatorProps> = ({
   session,
   onLogout,
 }) => {
+  const styles = getStyles();
   const [activeTab, setActiveTab] = useState<AdminWorkspaceRoute>('Dashboard');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -435,6 +443,16 @@ export const AdminNavigator: React.FC<AdminNavigatorProps> = ({
             sendEmailFn={sendAdminHiringEmailApi}
           />
         );
+      case 'Profile':
+        return (
+          <HRProfileScreen
+            onShowToast={showToast}
+            hideOrganizationHierarchy
+            getProfileFn={getManagerProfileApi}
+            updateProfileFn={updateManagerProfileApi}
+            pickDocFn={pickManagerProfileDocumentApi}
+          />
+        );
       case 'Notifications':
       default:
         return (
@@ -461,7 +479,7 @@ export const AdminNavigator: React.FC<AdminNavigatorProps> = ({
         onMarkAllRead={handleMarkAllRead}
         onNotificationNavigate={handleNotificationNavigate}
         onViewAllNotifications={() => handleNavigateTab('Notifications')}
-        onProfileClick={() => handleNavigateTab('Dashboard')}
+        onProfileClick={() => handleNavigateTab('Profile')}
         onOpenDrawer={() => setDrawerOpen(true)}
         onLogout={handleLogout}
       />
@@ -561,7 +579,7 @@ export const AdminNavigator: React.FC<AdminNavigatorProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   safeArea: { flex: 1, backgroundColor: colors.surface },
   screenHost: { flex: 1, backgroundColor: colors.background },
   bottomBar: {
@@ -621,4 +639,4 @@ const styles = StyleSheet.create({
   moreTitleActive: { color: '#FFFFFF' },
   moreSub: { fontSize: 11.5, color: colors.textSecondary, marginTop: 1 },
   moreSubActive: { color: 'rgba(255,255,255,0.86)' },
-});
+}));

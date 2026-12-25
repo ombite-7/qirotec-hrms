@@ -3,7 +3,6 @@ import {
   Image,
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -21,6 +20,7 @@ import {
   UserIcon,
   UsersIcon,
 } from '../common/AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 const fullLogo = require('../../assets/images/qirotech-full-logo.png');
 
@@ -101,6 +101,7 @@ export const ManagerDrawer: React.FC<ManagerDrawerProps> = ({
   onLogout,
   onClose,
 }) => {
+  const styles = getStyles();
   const initials = (userName || 'MG')
     .split(' ')
     .filter(Boolean)
@@ -191,27 +192,28 @@ export const ManagerDrawer: React.FC<ManagerDrawerProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   overlay: { flex: 1, flexDirection: 'row', backgroundColor: colors.backdrop },
   backdrop: { flex: 1 },
   panel: {
-    width: '78%',
-    maxWidth: 300,
+    width: '70%',
+    maxWidth: 262,
     backgroundColor: colors.surface,
     height: '100%',
     borderRightWidth: 1,
     borderRightColor: colors.border,
   },
   logoWrap: {
-    paddingTop: 34,
+    paddingTop: 30,
     paddingBottom: 12,
-    paddingHorizontal: 18,
-    alignItems: 'center',
+    paddingLeft: 16,
+    paddingRight: 20,
+    alignItems: 'flex-start',
     borderBottomWidth: 1,
     borderBottomColor: colors.background,
     gap: 2,
   },
-  logo: { width: 170, height: 50 },
+  logo: { width: 196, height: 58 },
   panelLabel: {
     fontSize: 10,
     fontWeight: '800',
@@ -264,4 +266,4 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   logoutText: { fontSize: 13, fontWeight: '800', color: colors.dangerText },
-});
+}));

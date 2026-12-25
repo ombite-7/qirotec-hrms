@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -32,6 +31,7 @@ import {
   formatTime12h,
   getTodayISTKey,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface HRManageAttendanceScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -81,6 +81,7 @@ const formatDuration = (mins: number) => {
 export const HRManageAttendanceScreen: React.FC<
   HRManageAttendanceScreenProps
 > = ({ onShowToast }) => {
+  const styles = getStyles();
   const [viewMode, setViewMode] = useState<'roster' | 'report'>('roster');
   const [dateDMY, setDateDMY] = useState<string>(() =>
     formatDMY(getTodayISTKey()),
@@ -450,7 +451,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 26, gap: 12 },
   segmentWrap: {
@@ -599,4 +600,4 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   retryBtnText: { color: '#FFFFFF', fontSize: 12.5, fontWeight: '700' },
-});
+}));

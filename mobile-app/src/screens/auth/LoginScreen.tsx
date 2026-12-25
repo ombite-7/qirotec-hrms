@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Modal,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -17,6 +16,7 @@ import { useOptionalAuth } from '../../contexts/AuthContext';
 import { ApiError } from '../../services/api/apiClient';
 import { ApiAuthSession, login as apiLogin } from '../../services/api/authApi';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface LoginScreenProps {
   onNavigateForgotPassword: () => void;
@@ -33,6 +33,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   externalError = '',
   onClearExternalError,
 }) => {
+  const styles = getStyles();
   const auth = useOptionalAuth();
   const [email, setEmail] = useState(prefillEmail);
   const [password, setPassword] = useState('');
@@ -225,7 +226,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   form: {
     gap: 22,
   },
@@ -330,4 +331,4 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontWeight: '700',
   },
-});
+}));

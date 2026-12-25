@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -12,6 +11,7 @@ import { LayersIcon, ShieldCheckIcon } from '../../components/common/AppIcons';
 import { getAdminTeamsApi } from '../../services/api/adminApi';
 import { AdminTeamRecord } from '../../services/mockAdminService';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface AdminTeamsScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -22,6 +22,7 @@ export const AdminTeamsScreen: React.FC<AdminTeamsScreenProps> = ({
   onShowToast,
   getTeamsFn = getAdminTeamsApi,
 }) => {
+  const styles = getStyles();
   const [teams, setTeams] = useState<AdminTeamRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -139,7 +140,7 @@ export const AdminTeamsScreen: React.FC<AdminTeamsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   readOnlyBanner: {
@@ -214,4 +215,4 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   projectChipText: { fontSize: 11, fontWeight: '800', color: colors.primary },
-});
+}));

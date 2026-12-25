@@ -2,15 +2,23 @@ import React, { useState } from 'react';
 import {
   FlatList,
   Modal,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { useTheme } from '../../contexts/ThemeContext';
 import { EmployeeNotification } from '../../services/mockEmployeeService';
 import { colors } from '../../theme/colors';
 import { formatISTDMY, formatTime12h } from '../../utils/dateUtils';
-import { BellIcon, LogOutIcon, MenuIcon, UserIcon } from './AppIcons';
+import {
+  BellIcon,
+  LogOutIcon,
+  MenuIcon,
+  MoonIcon,
+  SunIcon,
+  UserIcon,
+} from './AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeHeaderProps {
   userName: string;
@@ -39,8 +47,10 @@ export const EmployeeHeader: React.FC<EmployeeHeaderProps> = ({
   onOpenDrawer,
   onLogout,
 }) => {
+  const styles = getStyles();
   const [notifOpen, setNotifOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isDark, themeColors, toggleTheme } = useTheme();
 
   const unreadCount = notifications.filter(n => !n.readStatus).length;
   const initials = (userName || 'U')
@@ -53,7 +63,15 @@ export const EmployeeHeader: React.FC<EmployeeHeaderProps> = ({
 
   return (
     <>
-      <View style={styles.header}>
+      <View
+        style={[
+          styles.header,
+          {
+            backgroundColor: themeColors.background,
+            borderBottomColor: themeColors.border,
+          },
+        ]}
+      >
         <View style={styles.brandGroup}>
           {onOpenDrawer && (
             <TouchableOpacity
@@ -62,15 +80,21 @@ export const EmployeeHeader: React.FC<EmployeeHeaderProps> = ({
               testID="open-drawer-button"
               accessibilityRole="button"
               accessibilityLabel="Open navigation menu"
-              style={styles.menuBtn}
+              style={[
+                styles.menuBtn,
+                {
+                  backgroundColor: themeColors.surface,
+                  borderColor: themeColors.border,
+                },
+              ]}
             >
-              <MenuIcon size={18} color={colors.primary} />
+              <MenuIcon size={18} color={themeColors.primary} />
             </TouchableOpacity>
           )}
           <Text
             testID="header-screen-title"
             numberOfLines={1}
-            style={styles.screenTitle}
+            style={[styles.screenTitle, { color: themeColors.textPrimary }]}
           >
             {screenTitle}
           </Text>
@@ -79,11 +103,17 @@ export const EmployeeHeader: React.FC<EmployeeHeaderProps> = ({
         <View style={styles.rightActions}>
           <TouchableOpacity
             onPress={() => setNotifOpen(true)}
-            style={styles.bellBtn}
+            style={[
+              styles.bellBtn,
+              {
+                backgroundColor: themeColors.surface,
+                borderColor: themeColors.border,
+              },
+            ]}
             accessibilityRole="button"
             accessibilityLabel="Notifications"
           >
-            <BellIcon size={20} color={colors.primary} />
+            <BellIcon size={20} color={themeColors.primary} />
             {unreadCount > 0 ? (
               <View style={styles.unreadBadge}>
                 <Text style={styles.unreadText}>
@@ -96,14 +126,46 @@ export const EmployeeHeader: React.FC<EmployeeHeaderProps> = ({
           </TouchableOpacity>
 
           <TouchableOpacity
+            onPress={toggleTheme}
+            style={[
+              styles.bellBtn,
+              {
+                backgroundColor: themeColors.surface,
+                borderColor: themeColors.border,
+              },
+            ]}
+            testID="theme-toggle-button"
+            accessibilityRole="button"
+            accessibilityLabel={
+              isDark ? 'Switch to light theme' : 'Switch to dark theme'
+            }
+          >
+            {isDark ? (
+              <SunIcon size={18} color="#F59E0B" />
+            ) : (
+              <MoonIcon size={17} color={themeColors.primary} />
+            )}
+          </TouchableOpacity>
+
+          <TouchableOpacity
             onPress={() => setMenuOpen(true)}
             style={styles.accountBtn}
             testID="header-account-button"
             accessibilityRole="button"
             accessibilityLabel="Open account menu"
           >
-            <View style={styles.avatar}>
-              <Text style={styles.avatarText}>{initials}</Text>
+            <View
+              style={[
+                styles.avatar,
+                {
+                  borderColor: themeColors.primary,
+                  backgroundColor: themeColors.elevated,
+                },
+              ]}
+            >
+              <Text style={[styles.avatarText, { color: themeColors.primary }]}>
+                {initials}
+              </Text>
             </View>
           </TouchableOpacity>
         </View>
@@ -273,7 +335,7 @@ export const EmployeeHeader: React.FC<EmployeeHeaderProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -552,4 +614,4 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.dangerText,
   },
-});
+}));

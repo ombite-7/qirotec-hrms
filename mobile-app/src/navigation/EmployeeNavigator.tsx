@@ -3,7 +3,6 @@ import {
   BackHandler,
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -65,6 +64,7 @@ import {
 } from '../services/api/notificationsApi';
 import { EmployeeNotification } from '../services/mockEmployeeService';
 import { colors } from '../theme/colors';
+import { createThemedStyles } from '../theme/themedStyles';
 
 type EmployeeTab = EmployeeWorkspaceRoute;
 type PrimaryBottomKey = 'dashboard' | 'attendance' | 'tasks' | 'projects' | 'more';
@@ -213,6 +213,7 @@ export const EmployeeNavigator: React.FC<EmployeeNavigatorProps> = ({
   session,
   onLogout,
 }) => {
+  const styles = getStyles();
   const [activeTab, setActiveTab] = useState<EmployeeTab>('dashboard');
   const [attendanceFilter, setAttendanceFilter] = useState('');
   const [taskFilter, setTaskFilter] = useState('');
@@ -592,7 +593,7 @@ export const EmployeeNavigator: React.FC<EmployeeNavigatorProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -725,4 +726,4 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#FFFFFF',
   },
-});
+}));

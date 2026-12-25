@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -23,6 +22,7 @@ import {
 } from '../../services/api/adminApi';
 import { colors } from '../../theme/colors';
 import { parseDMY, toYMD } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface AdminReportsScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -54,6 +54,7 @@ export const AdminReportsScreen: React.FC<AdminReportsScreenProps> = ({
   exportCsvFn = exportAdminReportCsvApi,
   exportPdfFn = exportAdminReportPdfApi,
 }) => {
+  const styles = getStyles();
   const [kind, setKind] = useState<AdminReportKind>('attendance');
   const [roleCategory, setRoleCategory] = useState('All');
   const [userId, setUserId] = useState('All');
@@ -331,7 +332,7 @@ export const AdminReportsScreen: React.FC<AdminReportsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   segmented: {
@@ -444,4 +445,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   retryBtnText: { fontSize: 12.5, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

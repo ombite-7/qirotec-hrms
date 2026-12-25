@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -24,6 +23,7 @@ import { AdminDashboardSummary } from '../../services/mockAdminService';
 import { getAdminDashboardSummaryApi } from '../../services/api/adminApi';
 import { colors } from '../../theme/colors';
 import { formatHeroDate, getISTDate } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 export interface AdminNavFilter {
   role?: string;
@@ -65,6 +65,7 @@ export const AdminDashboardScreen: React.FC<AdminDashboardScreenProps> = ({
   onShowToast,
   getSummaryFn = getAdminDashboardSummaryApi,
 }) => {
+  const styles = getStyles();
   const [summary, setSummary] = useState<AdminDashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -367,7 +368,7 @@ export const AdminDashboardScreen: React.FC<AdminDashboardScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 12 },
   loaderWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 20 },
@@ -472,4 +473,4 @@ const styles = StyleSheet.create({
   textGreen: { color: '#15803D' },
   textAmber: { color: '#B45309' },
   textRed: { color: colors.dangerText },
-});
+}));

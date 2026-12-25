@@ -1,7 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { colors } from '../../theme/colors';
 import { CheckSquareIcon } from '../common/AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 export interface DonutSlice {
   name: string;
@@ -40,6 +41,7 @@ export const SummaryDonutCard: React.FC<SummaryDonutCardProps> = ({
   centerLabel = 'Assigned Tasks',
   onSlicePress,
 }) => {
+  const styles = getStyles();
   const sumValues = slices.reduce((acc, s) => acc + Math.max(0, s.value), 0);
 
   const segments: ArcSegment[] = [];
@@ -163,7 +165,7 @@ export const SummaryDonutCard: React.FC<SummaryDonutCardProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   card: {
     backgroundColor: colors.surface,
     borderRadius: 18,
@@ -313,4 +315,4 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: colors.textSecondary,
   },
-});
+}));

@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   BackHandler,
-  StyleSheet,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -22,10 +21,12 @@ import { EmployeeNavigator } from './EmployeeNavigator';
 import { HRNavigator } from './HRNavigator';
 import { LeaderNavigator } from './LeaderNavigator';
 import { ManagerNavigator } from './ManagerNavigator';
+import { createThemedStyles } from '../theme/themedStyles';
 
 type UnauthScreen = 'login' | 'forgotPassword' | 'resetPassword';
 
 const AuthNavigatorContent: React.FC = () => {
+  const styles = getStyles();
   const {
     session,
     isRestoring,
@@ -183,7 +184,7 @@ export const AuthNavigator: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   restoringContainer: {
     flex: 1,
     backgroundColor: colors.background,
@@ -193,4 +194,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

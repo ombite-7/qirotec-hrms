@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import {
   ArrowLeftIcon,
   ShieldCheckIcon,
@@ -9,6 +9,7 @@ import { AuthLayout } from '../../components/auth/AuthLayout';
 import { ApiError } from '../../services/api/apiClient';
 import { forgotPassword } from '../../services/api/authApi';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface ForgotPasswordScreenProps {
   onNavigateLogin: () => void;
@@ -19,6 +20,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
   onNavigateLogin,
   onOtpSent,
 }) => {
+  const styles = getStyles();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
@@ -161,7 +163,7 @@ export const ForgotPasswordScreen: React.FC<ForgotPasswordScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   form: {
     gap: 24,
   },
@@ -246,4 +248,4 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: colors.secondary,
   },
-});
+}));

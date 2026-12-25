@@ -3,7 +3,6 @@ import {
   BackHandler,
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -71,6 +70,7 @@ import { EmployeeNotification } from '../services/mockEmployeeService';
 import { TeamLeavePeriodFilter } from '../services/mockLeaderService';
 import { colors } from '../theme/colors';
 import { formatRoleLabel } from '../utils/roleRouting';
+import { createThemedStyles } from '../theme/themedStyles';
 
 type PrimaryLeaderBottomKey = 'Dashboard' | 'Attendance' | 'Leaves' | 'More';
 
@@ -153,6 +153,7 @@ export const LeaderNavigator: React.FC<LeaderNavigatorProps> = ({
   session,
   onLogout,
 }) => {
+  const styles = getStyles();
   const [activeTab, setActiveTab] = useState<LeaderWorkspaceRoute>('Dashboard');
   const [attMode, setAttMode] = useState<'self' | 'team' | undefined>(undefined);
   const [attStatus, setAttStatus] = useState<string | undefined>(undefined);
@@ -557,7 +558,7 @@ export const LeaderNavigator: React.FC<LeaderNavigatorProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.surface,
@@ -726,4 +727,4 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#FFFFFF',
   },
-});
+}));

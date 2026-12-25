@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, Text, TouchableOpacity, View } from 'react-native';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 export interface ToastState {
   id: number;
@@ -14,6 +15,7 @@ interface ToastBannerProps {
 }
 
 export const ToastBanner: React.FC<ToastBannerProps> = ({ toast, onDismiss }) => {
+  const styles = getStyles();
   const translateY = useRef(new Animated.Value(-24)).current;
   const opacity = useRef(new Animated.Value(0)).current;
 
@@ -71,7 +73,7 @@ export const ToastBanner: React.FC<ToastBannerProps> = ({ toast, onDismiss }) =>
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   wrapper: {
     position: 'absolute',
     top: 14,
@@ -121,4 +123,4 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     paddingLeft: 4,
   },
-});
+}));

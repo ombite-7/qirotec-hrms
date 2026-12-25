@@ -308,37 +308,37 @@ export const getEmployeeAttendanceRangeApi = async (
 };
 
 export const employeeCheckInApi = async (): Promise<AttendanceRecord> => {
-  const res = await apiClient.post<{
-    attendance?: BackendAttendanceRecord;
-  }>('/employee/attendance/checkin', {});
-  const mapped = mapAttendanceRecord(res?.attendance);
+  const res = await apiClient.post<
+    BackendAttendanceRecord & { attendance?: BackendAttendanceRecord }
+  >('/employee/attendance/checkin', {});
+  const mapped = mapAttendanceRecord(res?.attendance ?? res);
   if (!mapped) throw new Error('Invalid check-in response from server');
   return mapped;
 };
 
 export const employeeCheckOutApi = async (): Promise<AttendanceRecord> => {
-  const res = await apiClient.post<{
-    attendance?: BackendAttendanceRecord;
-  }>('/employee/attendance/checkout', {});
-  const mapped = mapAttendanceRecord(res?.attendance);
+  const res = await apiClient.post<
+    BackendAttendanceRecord & { attendance?: BackendAttendanceRecord }
+  >('/employee/attendance/checkout', {});
+  const mapped = mapAttendanceRecord(res?.attendance ?? res);
   if (!mapped) throw new Error('Invalid check-out response from server');
   return mapped;
 };
 
 export const employeeStartBreakApi = async (): Promise<AttendanceRecord> => {
-  const res = await apiClient.post<{
-    attendance?: BackendAttendanceRecord;
-  }>('/employee/attendance/break/start', {});
-  const mapped = mapAttendanceRecord(res?.attendance);
+  const res = await apiClient.post<
+    BackendAttendanceRecord & { attendance?: BackendAttendanceRecord }
+  >('/employee/attendance/break/start', {});
+  const mapped = mapAttendanceRecord(res?.attendance ?? res);
   if (!mapped) throw new Error('Invalid break start response from server');
   return mapped;
 };
 
 export const employeeEndBreakApi = async (): Promise<AttendanceRecord> => {
-  const res = await apiClient.post<{
-    attendance?: BackendAttendanceRecord;
-  }>('/employee/attendance/break/end', {});
-  const mapped = mapAttendanceRecord(res?.attendance);
+  const res = await apiClient.post<
+    BackendAttendanceRecord & { attendance?: BackendAttendanceRecord }
+  >('/employee/attendance/break/end', {});
+  const mapped = mapAttendanceRecord(res?.attendance ?? res);
   if (!mapped) throw new Error('Invalid break end response from server');
   return mapped;
 };

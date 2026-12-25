@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -11,6 +10,7 @@ import { BellIcon, RefreshIcon } from '../../components/common/AppIcons';
 import { EmployeeNotification } from '../../services/mockEmployeeService';
 import { colors } from '../../theme/colors';
 import { formatISTDMY, formatTime12h } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeNotificationsScreenProps {
   notifications: EmployeeNotification[];
@@ -33,6 +33,7 @@ export const EmployeeNotificationsScreen: React.FC<
   onRefresh,
   onNotificationNavigate,
 }) => {
+  const styles = getStyles();
   const [filter, setFilter] = useState<NotificationFilter>('all');
   const [refreshing, setRefreshing] = useState(false);
 
@@ -230,7 +231,7 @@ export const EmployeeNotificationsScreen: React.FC<
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -458,4 +459,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.secondary,
     marginTop: 5,
   },
-});
+}));

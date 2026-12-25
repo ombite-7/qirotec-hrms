@@ -131,11 +131,14 @@ export const restoreSession = async (): Promise<ApiAuthSession | null> => {
     await saveAuthSession(hydrated);
     return hydrated;
   } catch (error) {
-    if (error instanceof ApiError && error.status === 401) {
+    if (
+      error instanceof ApiError &&
+      (error.status === 401 || error.status === 403)
+    ) {
       await clearAuthSession();
       return null;
     }
-    throw error;
+    return stored;
   }
 };
 

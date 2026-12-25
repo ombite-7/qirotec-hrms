@@ -3,7 +3,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -41,6 +40,7 @@ import {
   formatDMY,
 } from '../../utils/dateUtils';
 import { formatRoleLabel } from '../../utils/roleRouting';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface HRLeavesScreenProps {
   initialSection?: 'personal' | 'employees';
@@ -74,6 +74,7 @@ export const HRLeavesScreen: React.FC<HRLeavesScreenProps> = ({
   onClearFilter,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [activeSection, setActiveSection] = useState<'personal' | 'employees'>(
     initialSection,
   );
@@ -924,7 +925,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 26, gap: 13 },
   segmentWrap: {
@@ -1164,4 +1165,4 @@ const styles = StyleSheet.create({
   },
   saveBtnText: { fontSize: 13, fontWeight: '800', color: '#FFFFFF' },
   retryBox: { alignItems: 'center', gap: 10, paddingVertical: 10 },
-});
+}));

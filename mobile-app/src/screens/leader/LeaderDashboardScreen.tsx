@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -44,6 +43,7 @@ import {
   getISTDate,
   getTodayISTKey,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 export interface LeaderNavFilter {
   attendanceMode?: 'self' | 'team';
@@ -93,6 +93,7 @@ export const LeaderDashboardScreen: React.FC<LeaderDashboardScreenProps> = ({
   onNavigateTab,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [summary, setSummary] = useState<LeaderDashboardSummary | null>(null);
   const [analytics, setAnalytics] = useState<LeaderAnalyticsData | null>(null);
   const [teamAttendance, setTeamAttendance] = useState<TeamMemberAttendanceItem[]>([]);
@@ -708,7 +709,7 @@ export const LeaderDashboardScreen: React.FC<LeaderDashboardScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -1143,4 +1144,4 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontWeight: '700',
   },
-});
+}));

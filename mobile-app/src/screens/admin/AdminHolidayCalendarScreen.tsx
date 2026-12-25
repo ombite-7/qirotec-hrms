@@ -4,7 +4,6 @@ import {
   Alert,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -30,6 +29,7 @@ import {
   parseDMY,
   toYMD,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface AdminHolidayCalendarScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -38,6 +38,7 @@ interface AdminHolidayCalendarScreenProps {
 export const AdminHolidayCalendarScreen: React.FC<
   AdminHolidayCalendarScreenProps
 > = ({ onShowToast }) => {
+  const styles = getStyles();
   const ist = getISTDate();
   const [viewMode, setViewMode] = useState<'monthly' | 'yearly'>('monthly');
   const [year, setYear] = useState(ist.getFullYear());
@@ -279,7 +280,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 12 },
   segmented: {
@@ -384,4 +385,4 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     backgroundColor: colors.dangerBg,
   },
-});
+}));

@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -58,6 +57,7 @@ import {
   MONTHS,
   toYMD,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface LeaderAttendanceScreenProps {
   initialMode?: 'self' | 'team';
@@ -99,6 +99,7 @@ export const LeaderAttendanceScreen: React.FC<LeaderAttendanceScreenProps> = ({
   onClearFilter,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const istNow = getISTDate();
   const [mode, setMode] = useState<'self' | 'team'>(
     initialMode || (initialStatus ? 'team' : 'self'),
@@ -925,7 +926,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -1537,4 +1538,4 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
   },
-});
+}));

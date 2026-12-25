@@ -4,7 +4,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -45,6 +44,7 @@ import {
 import { colors } from '../../theme/colors';
 import { convertDMYToYMD, formatDMY } from '../../utils/dateUtils';
 import { formatRoleLabel } from '../../utils/roleRouting';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface LeaderHiringScreenProps {
   initialTab?: 'vacancies' | 'interviews';
@@ -74,6 +74,7 @@ export const LeaderHiringScreen: React.FC<LeaderHiringScreenProps> = ({
   initialTab = 'vacancies',
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [activeTab, setActiveTab] = useState<'vacancies' | 'interviews'>(
     initialTab === 'interviews' ? 'interviews' : 'vacancies',
   );
@@ -1172,7 +1173,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -1804,4 +1805,4 @@ const styles = StyleSheet.create({
   retryBtn: {
     marginTop: 10,
   },
-});
+}));

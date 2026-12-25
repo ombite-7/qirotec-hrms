@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -28,6 +27,7 @@ import {
   parseDMY,
   toYMD,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface AdminAttendanceScreenProps {
   initialStatus?: string;
@@ -47,6 +47,7 @@ export const AdminAttendanceScreen: React.FC<AdminAttendanceScreenProps> = ({
   getAttendanceFn = getAdminAttendanceByDateApi,
   getPresenceReportFn = getAdminPresenceReportApi,
 }) => {
+  const styles = getStyles();
   const [viewMode, setViewMode] = useState<'roster' | 'report'>('roster');
   const [selectedDate, setSelectedDate] = useState(getTodayISTKey());
   const [reportStartDate, setReportStartDate] = useState(getTodayISTKey());
@@ -413,7 +414,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   segmented: {
@@ -517,4 +518,4 @@ const styles = StyleSheet.create({
   reportRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 7, borderBottomWidth: 1, borderBottomColor: colors.background },
   reportLabel: { fontSize: 12.5, fontWeight: '800', color: colors.textPrimary },
   reportVal: { fontSize: 12, color: colors.textSecondary, fontWeight: '600' },
-});
+}));

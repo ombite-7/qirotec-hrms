@@ -6,31 +6,49 @@ interface IconProps {
   color?: string;
 }
 
-export const HomeIcon: React.FC<IconProps> = ({ size = 18, color = '#12637E' }) => (
-  <View style={[styles.center, { width: size, height: size }]}>
-    <View
-      style={[
-        styles.roof,
-        {
-          width: size * 0.56,
-          height: size * 0.56,
-          borderColor: color,
-          transform: [{ rotate: '45deg' }, { translateY: size * 0.14 }],
-        },
-      ]}
-    />
-    <View
-      style={[
-        styles.houseBody,
-        {
-          width: size * 0.64,
-          height: size * 0.44,
-          borderColor: color,
-        },
-      ]}
-    />
-  </View>
-);
+export const HomeIcon: React.FC<IconProps> = ({ size = 18, color = '#12637E' }) => {
+  const roofHalf = Math.round(size * 0.44);
+  const roofHeight = Math.round(size * 0.36);
+  const bodyWidth = Math.round(size * 0.62);
+  const bodyHeight = Math.round(size * 0.42);
+  return (
+    <View style={[styles.center, { width: size, height: size }]}>
+      <View
+        style={{
+          width: 0,
+          height: 0,
+          borderLeftWidth: roofHalf,
+          borderRightWidth: roofHalf,
+          borderBottomWidth: roofHeight,
+          borderLeftColor: 'transparent',
+          borderRightColor: 'transparent',
+          borderBottomColor: color,
+        }}
+      />
+      <View
+        style={[
+          styles.houseBody,
+          {
+            width: bodyWidth,
+            height: bodyHeight,
+            borderColor: color,
+          },
+        ]}
+      >
+        <View
+          style={[
+            styles.houseDoor,
+            {
+              width: Math.max(4, Math.round(size * 0.22)),
+              height: Math.max(5, Math.round(size * 0.24)),
+              borderColor: color,
+            },
+          ]}
+        />
+      </View>
+    </View>
+  );
+};
 
 export const CalendarIcon: React.FC<IconProps> = ({ size = 18, color = '#12637E' }) => (
   <View style={[styles.center, { width: size, height: size }]}>
@@ -724,7 +742,16 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1.8,
     borderBottomLeftRadius: 2,
     borderBottomRightRadius: 2,
-    marginTop: -4,
+    marginTop: 0,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+  },
+  houseDoor: {
+    borderTopWidth: 1.5,
+    borderLeftWidth: 1.5,
+    borderRightWidth: 1.5,
+    borderTopLeftRadius: 1.5,
+    borderTopRightRadius: 1.5,
   },
   calBox: {
     borderWidth: 1.7,
@@ -1031,4 +1058,39 @@ const styles = StyleSheet.create({
   noteGlyph: {
     fontWeight: '900',
   },
+  themeGlyph: {
+    fontWeight: '800',
+  },
 });
+
+export const SunIcon: React.FC<IconProps> = ({
+  size = 18,
+  color = '#F59E0B',
+}) => (
+  <View style={[styles.center, { width: size, height: size }]}>
+    <Text
+      style={[
+        styles.themeGlyph,
+        { color, fontSize: size * 0.92, lineHeight: size * 1.05 },
+      ]}
+    >
+      ☀
+    </Text>
+  </View>
+);
+
+export const MoonIcon: React.FC<IconProps> = ({
+  size = 18,
+  color = '#12637E',
+}) => (
+  <View style={[styles.center, { width: size, height: size }]}>
+    <Text
+      style={[
+        styles.themeGlyph,
+        { color, fontSize: size * 0.9, lineHeight: size * 1.05 },
+      ]}
+    >
+      ☾
+    </Text>
+  </View>
+);

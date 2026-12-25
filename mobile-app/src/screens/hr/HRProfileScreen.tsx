@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   ScrollView,
-  StyleSheet,
   Switch,
   Text,
   TextInput,
@@ -32,6 +32,7 @@ import {
   PickedDocumentFile,
 } from '../../services/file/androidFileService';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface HRProfileScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -52,6 +53,7 @@ export const HRProfileScreen: React.FC<HRProfileScreenProps> = ({
   updateProfileFn = updateHRProfileApi,
   pickDocFn = async () => (await pickDocumentFiles(false))[0] || null,
 }) => {
+  const styles = getStyles();
   const [profile, setProfile] = useState<HRProfileData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -181,7 +183,15 @@ export const HRProfileScreen: React.FC<HRProfileScreenProps> = ({
           <View style={styles.heroStrip} />
           <View style={styles.heroBody}>
             <View style={styles.avatar}>
-              <UserIcon size={30} color={colors.primary} />
+              {profile.documents?.passportPhoto?.path ? (
+                <Image
+                  source={{ uri: profile.documents.passportPhoto.path }}
+                  style={styles.avatarImage}
+                  resizeMode="cover"
+                />
+              ) : (
+                <UserIcon size={30} color={colors.primary} />
+              )}
               {profile.profileVerified && (
                 <View style={styles.verifiedDot}>
                   <ShieldCheckIcon size={12} color="#FFFFFF" />
@@ -466,7 +476,7 @@ export const HRProfileScreen: React.FC<HRProfileScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 12 },
   loaderWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10 },
@@ -488,6 +498,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
+    overflow: 'hidden',
+  },
+  avatarImage: {
+    width: '100%',
+    height: '100%',
   },
   verifiedDot: {
     position: 'absolute',
@@ -626,4 +641,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   retryBtnText: { fontSize: 12.5, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

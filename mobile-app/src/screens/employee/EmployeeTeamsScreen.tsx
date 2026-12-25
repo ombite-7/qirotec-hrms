@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -15,6 +14,7 @@ import {
 import { EmployeeTeam } from '../../services/mockEmployeeService';
 import { getEmployeeTeamsApi } from '../../services/api/employeeApi';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeTeamsScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -23,6 +23,7 @@ interface EmployeeTeamsScreenProps {
 export const EmployeeTeamsScreen: React.FC<EmployeeTeamsScreenProps> = ({
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [teams, setTeams] = useState<EmployeeTeam[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -165,7 +166,7 @@ export const EmployeeTeamsScreen: React.FC<EmployeeTeamsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -403,4 +404,4 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
   },
   retryBtnText: { fontSize: 12, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

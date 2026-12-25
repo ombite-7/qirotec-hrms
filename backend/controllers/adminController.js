@@ -1898,6 +1898,15 @@ export const creditSalary = async (req, res) => {
       console.error("Salary credited but failed to send email:", emailErr);
     }
 
+    await createNotification({
+      message: `Your salary for ${month} ${numericYear} has been credited.`,
+      role: user.role || "employee",
+      recipient: userId,
+      triggeredBy: req.user._id,
+    }).catch((notifErr) => {
+      console.error("Salary credited notification failed:", notifErr);
+    });
+
     res.status(201).json(populated);
   } catch (err) {
     console.error("Error crediting salary:", err);

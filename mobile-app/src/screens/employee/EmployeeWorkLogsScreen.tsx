@@ -6,7 +6,6 @@ import {
   Platform,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -49,6 +48,7 @@ import {
   formatDMY,
   getTodayISTKey,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeWorkLogsScreenProps {
   employeeName: string;
@@ -75,6 +75,7 @@ const getInitials = (name?: string) => {
 };
 
 const statusPillMeta = (status?: string) => {
+  const styles = getStyles();
   switch (status) {
     case 'In Progress':
       return { bg: styles.pillProgressBg, text: styles.pillProgressText };
@@ -91,6 +92,7 @@ export const EmployeeWorkLogsScreen: React.FC<EmployeeWorkLogsScreenProps> = ({
   employeeName,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [selectedDateDMY, setSelectedDateDMY] = useState(() =>
     formatDMY(`${getTodayISTKey()}T00:00:00`),
   );
@@ -981,7 +983,7 @@ export const EmployeeWorkLogsScreen: React.FC<EmployeeWorkLogsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -1511,4 +1513,4 @@ const styles = StyleSheet.create({
   retryBtn: {
     marginTop: 10,
   },
-});
+}));

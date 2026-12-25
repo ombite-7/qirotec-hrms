@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from 'react-native';
@@ -19,6 +18,7 @@ import {
   EmployeeProfile,
 } from '../../services/mockEmployeeService';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeDocumentsScreenProps {
   userName?: string;
@@ -29,6 +29,7 @@ interface EmployeeDocumentsScreenProps {
 export const EmployeeDocumentsScreen: React.FC<
   EmployeeDocumentsScreenProps
 > = ({ userName: _userName, userEmail: _userEmail, onShowToast }) => {
+  const styles = getStyles();
   const [profile, setProfile] = useState<EmployeeProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -188,7 +189,7 @@ export const EmployeeDocumentsScreen: React.FC<
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -275,4 +276,4 @@ const styles = StyleSheet.create({
     color: colors.primary,
     marginTop: 8,
   },
-});
+}));

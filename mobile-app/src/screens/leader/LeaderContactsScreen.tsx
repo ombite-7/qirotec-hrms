@@ -4,7 +4,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -24,6 +23,7 @@ import { LeaderDirectoryEmployee } from '../../services/mockLeaderService';
 import { colors } from '../../theme/colors';
 import { formatDMY } from '../../utils/dateUtils';
 import { formatRoleLabel } from '../../utils/roleRouting';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface LeaderContactsScreenProps {
   initialPosition?: string;
@@ -52,6 +52,7 @@ export const LeaderContactsScreen: React.FC<LeaderContactsScreenProps> = ({
   onClearFilter,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [results, setResults] = useState<LeaderDirectoryEmployee[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [departmentFilter, setDepartmentFilter] = useState('');
@@ -453,7 +454,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -761,4 +762,4 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: '#FFFFFF',
   },
-});
+}));

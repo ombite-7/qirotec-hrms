@@ -5,7 +5,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Switch,
   Text,
   TextInput,
@@ -30,6 +29,7 @@ import {
 } from '../../services/api/hrApi';
 import { HRManagedUser } from '../../services/mockHRService';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface HREmployeeManagementScreenProps {
   initialDepartment?: string;
@@ -96,6 +96,7 @@ const EMPTY_FORM: FormState = {
 export const HREmployeeManagementScreen: React.FC<
   HREmployeeManagementScreenProps
 > = ({ initialDepartment = '', initialPosition = '', onClearFilter, onShowToast }) => {
+  const styles = getStyles();
   const [users, setUsers] = useState<HRManagedUser[]>([]);
   const [authorities, setAuthorities] = useState<
     { _id: string; name: string; role: string; position: string }[]
@@ -962,7 +963,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   topRow: {
@@ -1204,4 +1205,4 @@ const styles = StyleSheet.create({
   primaryModalBtnText: { fontSize: 13.5, fontWeight: '800', color: '#FFFFFF' },
   retryBtn: { paddingHorizontal: 22 },
   modalBottomPad: { height: 24 },
-});
+}));

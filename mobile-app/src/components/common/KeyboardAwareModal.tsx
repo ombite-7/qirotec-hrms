@@ -4,11 +4,11 @@ import {
   Modal,
   Platform,
   ScrollView,
-  StyleSheet,
   ViewStyle,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface KeyboardAwareModalProps {
   visible: boolean;
@@ -29,6 +29,7 @@ export const KeyboardAwareModal: React.FC<KeyboardAwareModalProps> = ({
   contentStyle,
   children,
 }) => {
+  const styles = getStyles();
   return (
     <Modal
       visible={visible}
@@ -57,7 +58,7 @@ export const KeyboardAwareModal: React.FC<KeyboardAwareModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   backdrop: {
     flex: 1,
     backgroundColor: colors.backdrop,
@@ -71,4 +72,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 20,
   },
-});
+}));

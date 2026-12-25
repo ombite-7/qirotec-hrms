@@ -5,7 +5,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -24,6 +23,7 @@ import {
 import { HRWorkLogRecord } from '../../services/mockHRService';
 import { colors } from '../../theme/colors';
 import { formatDMY, getTodayISTKey, parseDMY, toYMD } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface HRWorkLogsScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -52,6 +52,7 @@ export const HRWorkLogsScreen: React.FC<HRWorkLogsScreenProps> = ({
   getWorkLogsFn = getHRWorkLogsApi,
   getUsersFn = getHRManagedUsersApi,
 }) => {
+  const styles = getStyles();
   const [selectedDate, setSelectedDate] = useState(getTodayISTKey());
   const [selectedUserId, setSelectedUserId] = useState('All');
 
@@ -352,7 +353,7 @@ export const HRWorkLogsScreen: React.FC<HRWorkLogsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   readOnlyBanner: {
@@ -534,4 +535,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   retryBtnText: { fontSize: 12.5, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

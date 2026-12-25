@@ -3,7 +3,6 @@ import {
   Linking,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -22,6 +21,7 @@ import { searchEmployeeContactsApi } from '../../services/api/employeeApi';
 import { DirectoryEmployee } from '../../services/mockEmployeeService';
 import { colors } from '../../theme/colors';
 import { formatDMY } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeContactsScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -39,6 +39,7 @@ const getInitials = (name?: string) => {
 export const EmployeeContactsScreen: React.FC<EmployeeContactsScreenProps> = ({
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [searchTerm, setSearchTerm] = useState('');
   const [results, setResults] = useState<DirectoryEmployee[]>([]);
   const [loading, setLoading] = useState(false);
@@ -276,7 +277,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -550,4 +551,4 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.primary,
   },
-});
+}));

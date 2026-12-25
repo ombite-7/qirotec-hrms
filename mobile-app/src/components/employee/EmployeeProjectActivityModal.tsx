@@ -3,7 +3,6 @@ import {
   Linking,
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -29,6 +28,7 @@ import {
   formatISTDMY,
   formatTime12h,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeProjectActivityModalProps {
   isOpen: boolean;
@@ -71,6 +71,7 @@ const formatEntryDateTime = (entry: FlattenedProjectEntry): string => {
 };
 
 const statusBadgeStyle = (status?: string) => {
+  const styles = getStyles();
   switch (status) {
     case 'Completed':
       return { bg: styles.statusCompletedBg, text: styles.statusCompletedText };
@@ -88,6 +89,7 @@ const statusBadgeStyle = (status?: string) => {
 export const EmployeeProjectActivityModal: React.FC<
   EmployeeProjectActivityModalProps
 > = ({ isOpen, onClose, project }) => {
+  const styles = getStyles();
   const [logs, setLogs] = useState<DailyWorkLogRecord[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -371,7 +373,7 @@ export const EmployeeProjectActivityModal: React.FC<
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   backdrop: {
     flex: 1,
     backgroundColor: colors.backdrop,
@@ -681,4 +683,4 @@ const styles = StyleSheet.create({
     color: colors.primary,
     maxWidth: 240,
   },
-});
+}));

@@ -280,6 +280,17 @@ export const leaderCheckIn = async (req, res) => {
     }
 
     await attendance.save();
+
+    const checkInMessage = attendance.is_late
+      ? `${req.user.name} checked in late at ${format(nowIST, "hh:mm a")} (${attendance.late_minutes} min late)`
+      : `${req.user.name} has checked in at ${format(nowIST, "hh:mm a")}`;
+
+    await createNotification({
+      message: checkInMessage,
+      role: "admin",
+      triggeredBy: userId,
+    });
+
     res.status(200).json(attendance);
   } catch (err) {
     console.error(err);
@@ -395,6 +406,17 @@ export const leaderCheckOut = async (req, res) => {
       }
 
       await attendance.save();
+
+      let checkOutMessage = `${req.user.name} has checked out at ${format(nowIST, "hh:mm a")}`;
+      if (attendance.is_early_checkout) {
+        checkOutMessage = `${req.user.name} checked out early at ${format(nowIST, "hh:mm a")} (${attendance.early_checkout_minutes} min early)`;
+      }
+
+      await createNotification({
+        message: checkOutMessage,
+        role: "admin",
+        triggeredBy: userId,
+      });
     }
 
     res.status(200).json(attendance);
@@ -432,6 +454,12 @@ export const leaderStartBreak = async (req, res) => {
     attendance.breaks.push({ start: now });
     await attendance.save();
 
+    await createNotification({
+      message: `${req.user.name} has taken a break.`,
+      role: "admin",
+      triggeredBy: userId,
+    });
+
     res.status(200).json(attendance);
   } catch (err) {
     console.error("Start break error:", err);
@@ -464,6 +492,12 @@ export const leaderEndBreak = async (req, res) => {
       attendance.total_break_minutes = (attendance.total_break_minutes || 0) + diffMin;
     }
     await attendance.save();
+
+    await createNotification({
+      message: `${req.user.name} has returned from break.`,
+      role: "admin",
+      triggeredBy: userId,
+    });
 
     res.status(200).json(attendance);
   } catch (err) {
@@ -776,10 +810,15 @@ export const applyLeaderLeave = async (req, res) => {
       halfDayType: halfDay ? halfDayType : null,
     });
 
-    // Notify all admins about new leave application
+    // Notify all admins and HR about new leave application
     await createNotification({
       message: `${req.user.name} applied for leave from ${new Date(from).toLocaleDateString()} to ${new Date(to).toLocaleDateString()} (${totalDays} days)`,
       role: "admin",
+      triggeredBy: leaderId,
+    });
+    await createNotification({
+      message: `${req.user.name} applied for leave from ${new Date(from).toLocaleDateString()} to ${new Date(to).toLocaleDateString()} (${totalDays} days)`,
+      role: "hr",
       triggeredBy: leaderId,
     });
 

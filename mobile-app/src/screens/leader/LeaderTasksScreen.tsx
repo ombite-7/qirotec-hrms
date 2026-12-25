@@ -4,7 +4,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -42,6 +41,7 @@ import {
 } from '../../services/mockLeaderService';
 import { colors } from '../../theme/colors';
 import { convertDMYToYMD, formatDMY, formatISTDMY } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface LeaderTasksScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -65,6 +65,7 @@ const getTaskBadgeColors = (status: TaskStatus) => {
 export const LeaderTasksScreen: React.FC<LeaderTasksScreenProps> = ({
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [projects, setProjects] = useState<LeaderProjectItem[]>([]);
   const [teammates, setTeammates] = useState<LeaderEmployeeOption[]>([]);
   const [allEmployees, setAllEmployees] = useState<LeaderEmployeeOption[]>([]);
@@ -810,7 +811,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -1280,4 +1281,4 @@ const styles = StyleSheet.create({
   retryBtn: {
     marginTop: 10,
   },
-});
+}));

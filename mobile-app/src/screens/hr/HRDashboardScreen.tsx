@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -33,6 +32,7 @@ import {
   getISTDate,
   getTodayISTKey,
 } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 export interface HRNavFilter {
   leaveSection?: 'personal' | 'employees';
@@ -59,6 +59,7 @@ export const HRDashboardScreen: React.FC<HRDashboardScreenProps> = ({
   onNavigateTab,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [summary, setSummary] = useState<HRDashboardSummary | null>(null);
   const [todayRec, setTodayRec] = useState<AttendanceRecord | null>(null);
   const [loading, setLoading] = useState(true);
@@ -394,7 +395,7 @@ export const HRDashboardScreen: React.FC<HRDashboardScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -594,4 +595,4 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingHorizontal: 22,
   },
-});
+}));

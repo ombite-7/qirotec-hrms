@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -15,6 +14,7 @@ import {
   AdminProjectRecord,
 } from '../../services/mockAdminService';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface AdminProjectsScreenProps {
   initialStatus?: string;
@@ -27,6 +27,7 @@ export const AdminProjectsScreen: React.FC<AdminProjectsScreenProps> = ({
   onShowToast,
   getProjectsFn = getAdminProjectsApi,
 }) => {
+  const styles = getStyles();
   const [projects, setProjects] = useState<AdminProjectRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -184,7 +185,7 @@ export const AdminProjectsScreen: React.FC<AdminProjectsScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   readOnlyBanner: {
@@ -257,4 +258,4 @@ const styles = StyleSheet.create({
   metaRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 2 },
   metaText: { fontSize: 12, fontWeight: '700', color: colors.textPrimary },
   datesText: { fontSize: 11.5, color: colors.textMuted },
-});
+}));

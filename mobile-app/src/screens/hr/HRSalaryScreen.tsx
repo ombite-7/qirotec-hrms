@@ -5,7 +5,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Switch,
   Text,
   TextInput,
@@ -32,6 +31,7 @@ import {
   calculateHRPayslipData,
 } from '../../services/mockHRService';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface HRSalaryScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -56,6 +56,7 @@ export const HRSalaryScreen: React.FC<HRSalaryScreenProps> = ({
   creditSalaryFn = creditHRSalaryApi,
   downloadPayslipFn = downloadHRPayslipPdfApi,
 }) => {
+  const styles = getStyles();
   const [records, setRecords] = useState<HRSalaryRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -638,7 +639,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   kpiRow: { flexDirection: 'row', gap: 8 },
@@ -870,4 +871,4 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   retryBtnText: { color: '#FFFFFF', fontSize: 12.5, fontWeight: '700' },
-});
+}));

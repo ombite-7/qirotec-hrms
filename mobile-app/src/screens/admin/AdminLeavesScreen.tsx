@@ -4,7 +4,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -27,6 +26,7 @@ import {
 import { AdminLeaveRecord } from '../../services/mockAdminService';
 import { colors } from '../../theme/colors';
 import { formatDMY, parseDMY, toYMD } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface AdminLeavesScreenProps {
   initialStatus?: string;
@@ -49,6 +49,7 @@ export const AdminLeavesScreen: React.FC<AdminLeavesScreenProps> = ({
   getAllowanceFn = getAdminUserLeaveAllowanceApi,
   updateAllowanceFn = updateAdminUserLeaveAllowanceApi,
 }) => {
+  const styles = getStyles();
   const [leaves, setLeaves] = useState<AdminLeaveRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -512,7 +513,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   kpiRow: { flexDirection: 'row', gap: 8 },
@@ -667,4 +668,4 @@ const styles = StyleSheet.create({
   confirmApproveBtn: { backgroundColor: colors.primary, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
   confirmRejectBtn: { backgroundColor: colors.dangerText, borderRadius: 12, paddingVertical: 12, alignItems: 'center' },
   confirmBtnText: { fontSize: 13.5, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

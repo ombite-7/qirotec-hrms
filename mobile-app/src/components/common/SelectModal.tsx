@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import {
   FlatList,
   Modal,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
 import { colors } from '../../theme/colors';
 import { ChevronIcon } from './AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 export interface SelectOption<T extends string | number> {
   label: string;
@@ -35,6 +35,7 @@ export function SelectModal<T extends string | number>({
   disabled = false,
   compact = false,
 }: SelectModalProps<T>) {
+  const styles = getStyles();
   const [open, setOpen] = useState(false);
   const selected = options.find(opt => opt.value === value);
 
@@ -124,7 +125,7 @@ export function SelectModal<T extends string | number>({
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   trigger: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -222,4 +223,4 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: colors.primary,
   },
-});
+}));

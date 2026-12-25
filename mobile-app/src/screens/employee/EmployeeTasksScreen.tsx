@@ -4,7 +4,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -29,6 +28,7 @@ import {
 } from '../../services/api/employeeApi';
 import { colors } from '../../theme/colors';
 import { formatISTDMY } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeTasksScreenProps {
   initialStatus?: string;
@@ -67,6 +67,7 @@ const getCompletionStatus = (t: EmployeeTaskSummary): string => {
 };
 
 const getStageBadgeStyles = (status: TaskStatus) => {
+  const styles = getStyles();
   switch (status) {
     case 'Completed':
       return styles.stageCompleted;
@@ -84,6 +85,7 @@ const getStageBadgeStyles = (status: TaskStatus) => {
 };
 
 const getStageTextStyles = (status: TaskStatus) => {
+  const styles = getStyles();
   switch (status) {
     case 'Completed':
       return styles.stageCompletedText;
@@ -105,6 +107,7 @@ export const EmployeeTasksScreen: React.FC<EmployeeTasksScreenProps> = ({
   onClearFilter,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [tasks, setTasks] = useState<EmployeeTaskSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -659,7 +662,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -1285,4 +1288,4 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   retryBtnText: { fontSize: 12.5, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

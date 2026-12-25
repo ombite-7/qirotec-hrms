@@ -3,7 +3,6 @@ import {
   BackHandler,
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -57,6 +56,7 @@ import {
 } from '../services/api/notificationsApi';
 import { EmployeeNotification } from '../services/mockEmployeeService';
 import { colors } from '../theme/colors';
+import { createThemedStyles } from '../theme/themedStyles';
 
 type PrimaryHRBottomKey =
   | 'Dashboard'
@@ -129,6 +129,7 @@ export const HRNavigator: React.FC<HRNavigatorProps> = ({
   session,
   onLogout,
 }) => {
+  const styles = getStyles();
   const [activeTab, setActiveTab] = useState<HRWorkspaceRoute>('Dashboard');
   const [leaveSection, setLeaveSection] = useState<'personal' | 'employees'>(
     'personal',
@@ -495,7 +496,7 @@ export const HRNavigator: React.FC<HRNavigatorProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   safeArea: { flex: 1, backgroundColor: colors.surface },
   screenHost: { flex: 1, backgroundColor: colors.background },
   bottomBar: {
@@ -576,4 +577,4 @@ const styles = StyleSheet.create({
   moreTitleActive: { color: '#FFFFFF' },
   moreSub: { fontSize: 11.5, color: colors.textSecondary, marginTop: 1 },
   moreSubActive: { color: 'rgba(255,255,255,0.86)' },
-});
+}));

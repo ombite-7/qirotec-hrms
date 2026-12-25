@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Modal, StyleSheet, Text, View } from 'react-native';
+import { Animated, Modal, Text, View } from 'react-native';
 import { colors } from '../../theme/colors';
 import { formatRoleLabel } from '../../utils/roleRouting';
 import { CheckCircleIcon, RoleBadgeIcon } from './AuthIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface LoginSuccessModalProps {
   visible: boolean;
@@ -15,6 +16,7 @@ export const LoginSuccessModal: React.FC<LoginSuccessModalProps> = ({
   name,
   role,
 }) => {
+  const styles = getStyles();
   const progress = useRef(new Animated.Value(0)).current;
   const scale = useRef(new Animated.Value(0.94)).current;
 
@@ -86,7 +88,7 @@ export const LoginSuccessModal: React.FC<LoginSuccessModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   backdrop: {
     flex: 1,
     backgroundColor: colors.backdrop,
@@ -193,4 +195,4 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: colors.secondary,
   },
-});
+}));

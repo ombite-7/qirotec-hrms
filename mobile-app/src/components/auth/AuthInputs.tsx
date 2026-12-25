@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  StyleSheet,
   Text,
   TextInput,
   TextInputProps,
@@ -17,6 +16,7 @@ import {
   MailIcon,
   UserIcon,
 } from './AuthIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 export type AuthInputIconName = 'user' | 'lock' | 'mail' | 'key';
 
@@ -48,6 +48,7 @@ export const UnderlineInput: React.FC<UnderlineInputProps> = ({
   style,
   ...rest
 }) => {
+  const styles = getStyles();
   const [focused, setFocused] = useState(false);
 
   return (
@@ -110,6 +111,7 @@ export const RoundedInput: React.FC<RoundedInputProps> = ({
   style,
   ...rest
 }) => {
+  const styles = getStyles();
   const [focused, setFocused] = useState(false);
 
   return (
@@ -158,7 +160,7 @@ export const RoundedInput: React.FC<RoundedInputProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   underlineWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -222,4 +224,4 @@ const styles = StyleSheet.create({
     fontSize: 14.5,
     fontWeight: '600',
   },
-});
+}));

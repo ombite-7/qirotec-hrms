@@ -4,7 +4,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -21,6 +20,7 @@ import {
 } from '../../services/mockAdminService';
 import { getAdminVacanciesApi } from '../../services/api/adminApi';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface AdminVacanciesScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -31,6 +31,7 @@ export const AdminVacanciesScreen: React.FC<AdminVacanciesScreenProps> = ({
   onShowToast,
   getVacanciesFn = getAdminVacanciesApi,
 }) => {
+  const styles = getStyles();
   const [vacancies, setVacancies] = useState<AdminVacancyRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -321,7 +322,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   readOnlyBanner: {
@@ -432,4 +433,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   retryBtnText: { fontSize: 12.5, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

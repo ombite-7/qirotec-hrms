@@ -2,7 +2,6 @@ import React from 'react';
 import {
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -11,6 +10,7 @@ import { BreakSession } from '../../services/mockEmployeeService';
 import { colors } from '../../theme/colors';
 import { formatTimeShortLower } from '../../utils/dateUtils';
 import { CoffeeIcon } from '../common/AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface BreakHistoryModalProps {
   visible: boolean;
@@ -27,6 +27,7 @@ export const BreakHistoryModal: React.FC<BreakHistoryModalProps> = ({
   totalMinutes,
   onClose,
 }) => {
+  const styles = getStyles();
   const hours = Math.floor(totalMinutes / 60);
   const mins = totalMinutes % 60;
   const formattedTotal = hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
@@ -122,7 +123,7 @@ export const BreakHistoryModal: React.FC<BreakHistoryModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   backdrop: {
     flex: 1,
     backgroundColor: colors.backdrop,
@@ -271,4 +272,4 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: colors.textSecondary,
   },
-});
+}));

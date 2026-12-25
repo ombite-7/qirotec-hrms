@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -35,6 +35,7 @@ import {
 } from '../../services/mockEmployeeService';
 import { colors } from '../../theme/colors';
 import { convertDMYToYMD, formatDMY } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 export type ProfileSubTab = 'overview' | 'documents' | 'edit';
 
@@ -56,6 +57,7 @@ export const EmployeeProfileScreen: React.FC<EmployeeProfileScreenProps> = ({
   initialSubTab = 'overview',
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [profile, setProfile] = useState<EmployeeProfile | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -274,7 +276,15 @@ export const EmployeeProfileScreen: React.FC<EmployeeProfileScreenProps> = ({
         <View style={styles.headerInner}>
           <View style={styles.avatarWrap}>
             <View style={styles.avatarBox}>
-              <Text style={styles.avatarInitials}>{initials}</Text>
+              {profile?.documents?.passportPhoto?.path ? (
+                <Image
+                  source={{ uri: profile.documents.passportPhoto.path }}
+                  style={styles.avatarImage}
+                  resizeMode="cover"
+                />
+              ) : (
+                <Text style={styles.avatarInitials}>{initials}</Text>
+              )}
             </View>
             {Boolean(profile?.profileVerified) && (
               <View style={styles.verifiedShield}>
@@ -674,7 +684,7 @@ export const EmployeeProfileScreen: React.FC<EmployeeProfileScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   loadingScreen: {
     flex: 1,
     alignItems: 'center',
@@ -723,6 +733,11 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  avatarImage: {
+    width: '100%',
+    height: '100%',
   },
   avatarInitials: {
     fontSize: 26,
@@ -1005,4 +1020,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: 22,
     paddingVertical: 10,
   },
-});
+}));

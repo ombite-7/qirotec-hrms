@@ -1,7 +1,8 @@
 import React from 'react';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, Text, TouchableOpacity, View } from 'react-native';
 import { colors } from '../../theme/colors';
 import { AlertTriangleIcon } from '../common/AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface TimingConfirmModalProps {
   visible: boolean;
@@ -22,6 +23,7 @@ export const TimingConfirmModal: React.FC<TimingConfirmModalProps> = ({
   onConfirm,
   onCancel,
 }) => {
+  const styles = getStyles();
   return (
     <Modal
       visible={visible}
@@ -63,7 +65,7 @@ export const TimingConfirmModal: React.FC<TimingConfirmModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   backdrop: {
     flex: 1,
     backgroundColor: colors.backdrop,
@@ -148,4 +150,4 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.surface,
   },
-});
+}));

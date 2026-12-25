@@ -5,7 +5,6 @@ import {
   Modal,
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -29,6 +28,7 @@ import {
   HR_DOCUMENT_LABELS,
 } from '../../services/mockHRService';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface HRProfileVerificationScreenProps {
   initialStatus?: string;
@@ -68,6 +68,7 @@ export const HRProfileVerificationScreen: React.FC<
   getUsersFn = getHRVerificationUsersApi,
   verifyDocFn = verifyHRUserDocumentApi,
 }) => {
+  const styles = getStyles();
   const [users, setUsers] = useState<HRVerificationUser[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -514,7 +515,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 10 },
   segmented: {
@@ -719,4 +720,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   retryBtnText: { fontSize: 12.5, fontWeight: '800', color: '#FFFFFF' },
-});
+}));

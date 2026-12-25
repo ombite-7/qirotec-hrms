@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -15,6 +14,7 @@ import {
   EmployeeSalaryRecord,
 } from '../../services/mockEmployeeService';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeSalaryScreenProps {
   userName?: string;
@@ -35,6 +35,7 @@ export const EmployeeSalaryScreen: React.FC<EmployeeSalaryScreenProps> = ({
   userEmail: _userEmail,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [profile, setProfile] = useState<EmployeeProfile | null>(null);
   const [salaries, setSalaries] = useState<EmployeeSalaryRecord[]>([]);
   const [salaryHistorySupported, setSalaryHistorySupported] = useState(true);
@@ -298,7 +299,7 @@ export const EmployeeSalaryScreen: React.FC<EmployeeSalaryScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -599,4 +600,4 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
   },
-});
+}));

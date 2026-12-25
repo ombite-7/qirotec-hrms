@@ -3,7 +3,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -17,6 +16,7 @@ import { RoundedInput } from '../../components/auth/AuthInputs';
 import { ApiError } from '../../services/api/apiClient';
 import { resetPassword } from '../../services/api/authApi';
 import { colors } from '../../theme/colors';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface ResetPasswordScreenProps {
   email: string;
@@ -29,6 +29,7 @@ export const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({
   onNavigateLogin,
   onNavigateForgotPassword,
 }) => {
+  const styles = getStyles();
   const [otp, setOtp] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -215,7 +216,7 @@ export const ResetPasswordScreen: React.FC<ResetPasswordScreenProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.surface,
@@ -382,4 +383,4 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.primary,
   },
-});
+}));

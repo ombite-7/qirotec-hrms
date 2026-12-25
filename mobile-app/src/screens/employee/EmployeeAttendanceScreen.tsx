@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -50,6 +49,7 @@ import {
 import { SelectModal } from '../../components/common/SelectModal';
 import { BreakHistoryModal } from '../../components/employee/BreakHistoryModal';
 import { TimingConfirmModal } from '../../components/employee/TimingConfirmModal';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeeAttendanceScreenProps {
   initialStatus?: string;
@@ -62,6 +62,7 @@ export const EmployeeAttendanceScreen: React.FC<EmployeeAttendanceScreenProps> =
   onClearFilter,
   onShowToast,
 }) => {
+  const styles = getStyles();
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [calendarDate, setCalendarDate] = useState(() => {
@@ -645,7 +646,7 @@ export const EmployeeAttendanceScreen: React.FC<EmployeeAttendanceScreenProps> =
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   scroll: {
     flex: 1,
     backgroundColor: colors.background,
@@ -990,4 +991,4 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
     textTransform: 'uppercase',
   },
-});
+}));

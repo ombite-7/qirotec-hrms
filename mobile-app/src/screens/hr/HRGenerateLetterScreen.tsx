@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -31,6 +30,7 @@ import {
 } from '../../services/mockHRService';
 import { colors } from '../../theme/colors';
 import { getTodayISTKey } from '../../utils/dateUtils';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface HRGenerateLetterScreenProps {
   onShowToast: (type: 'success' | 'error' | 'info', message: string) => void;
@@ -68,6 +68,7 @@ export const HRGenerateLetterScreen: React.FC<HRGenerateLetterScreenProps> = ({
   exportLetterPdfFn = exportHRLetterPdfApi,
   exportLetterDocFn = exportHRLetterDocApi,
 }) => {
+  const styles = getStyles();
   const [employeeType, setEmployeeType] = useState<'Full-Time' | 'Intern'>(
     'Full-Time',
   );
@@ -603,7 +604,7 @@ keyboardDismissMode="on-drag"
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: 14, paddingBottom: 28, gap: 12 },
   segmented: {
@@ -755,4 +756,4 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingBottom: 20,
   },
-});
+}));

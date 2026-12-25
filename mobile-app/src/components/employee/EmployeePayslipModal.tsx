@@ -2,7 +2,6 @@ import React from 'react';
 import {
   Modal,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -13,6 +12,7 @@ import {
 } from '../../services/mockEmployeeService';
 import { colors } from '../../theme/colors';
 import { FileTextIcon } from '../common/AppIcons';
+import { createThemedStyles } from '../../theme/themedStyles';
 
 interface EmployeePayslipModalProps {
   visible: boolean;
@@ -57,6 +57,7 @@ export const EmployeePayslipModal: React.FC<EmployeePayslipModalProps> = ({
   onClose,
   onDownloadNotice,
 }) => {
+  const styles = getStyles();
   if (!visible || !salaryRecord || !profile) return null;
 
   const p = salaryRecord.payslip;
@@ -244,7 +245,7 @@ export const EmployeePayslipModal: React.FC<EmployeePayslipModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getStyles = createThemedStyles(() => ({
   backdrop: {
     flex: 1,
     backgroundColor: colors.backdrop,
@@ -448,4 +449,4 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#FFFFFF',
   },
-});
+}));
